@@ -25,7 +25,7 @@ class Army extends Model
     {
         return $this->belongsToMany(Unit::class, 'army_units')
             ->using(ArmyUnit::class)
-            ->withPivot(['quantity', 'sort_order', 'is_general'])
+            ->withPivot(['id', 'quantity', 'sort_order', 'is_general'])
             ->withTimestamps();
     }
 }

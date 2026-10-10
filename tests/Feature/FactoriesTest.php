@@ -5,8 +5,12 @@ namespace Tests\Feature;
 use App\Models\Army;
 use App\Models\Faction;
 use App\Models\Race;
+use App\Models\SkillCategory;
 use App\Models\SkillNode;
+use App\Models\SkillTree;
 use App\Models\Unit;
+use App\Models\UnitCategory;
+use App\Models\UnitClass;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -26,7 +30,17 @@ class FactoriesTest extends TestCase
         $this->assertModelExists(Unit::factory()->hero()->create());
         $this->assertModelExists(Army::factory()->create());
     }
-
+    /**
+     * these fail if a lookup migration is missing timestamps()
+     */
+    public function test_lookup_and_skill_factories_create_valid_records(): void
+    {
+        $this->assertModelExists(UnitClass::factory()->create());
+        $this->assertModelExists(UnitCategory::factory()->create());
+        $this->assertModelExists(SkillCategory::factory()->create());
+        $this->assertModelExists(SkillTree::factory()->create());
+    }
+    
     /**
      * Assert that Lords have 0 recruitment cost have matching unit types. 
      */

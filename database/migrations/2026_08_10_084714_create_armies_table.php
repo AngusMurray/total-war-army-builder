@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('armies', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('faction_id')->constrained();
+            $table->string('name');
+            $table->unsignedInteger('points_limit')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

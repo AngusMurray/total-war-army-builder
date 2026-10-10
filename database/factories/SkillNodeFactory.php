@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\SkillCategory;
+use App\Models\SkillEffect;
 use App\Models\SkillNode;
 use App\Models\SkillTree;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -32,5 +33,23 @@ class SkillNodeFactory extends Factory
             'points_cost' => 1,
             'max_level' => 1,
         ];
+    }
+
+    /**
+     * A multi-rank skill with one effect per level
+     */
+    public function ranked(int $levels = 3): static
+    {
+        return $this
+            ->state(fn () => ['max_level' => $levels])
+            ->afterCreating(function (SkillNode $node) use ($levels) {
+                for ($level = 1; $level <= $levels; $level++) {
+                    SkillEffect::factory()->create([
+                        'skill_node_id' => $node->id,
+                        'level' => $level,
+                        'value' => $level * 4,
+                    ]);
+                }
+            });
     }
 }
