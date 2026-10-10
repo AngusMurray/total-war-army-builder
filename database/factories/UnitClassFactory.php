@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\UnitClass;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<UnitClass>
@@ -17,8 +18,11 @@ class UnitClassFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->unique()->words(2, true);
+
         return [
-            //
+            'key' => Str::slug($name, '_'),
+            'name' => Str::title($name),
         ];
     }
 }

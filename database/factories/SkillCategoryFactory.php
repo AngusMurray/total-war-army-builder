@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\SkillCategories;
+use App\Models\SkillCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
-
+use Illuminate\Support\Str;
 /**
  * @extends Factory<SkillCategory>
  */
@@ -17,8 +17,12 @@ class SkillCategoryFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->unique()->word();
+
         return [
-            //
+            'key' => $name,
+            'name' => Str::title($name) . ' Skills',
+            'display_order' => fake()->numberBetween(1, 8),
         ];
     }
 }
