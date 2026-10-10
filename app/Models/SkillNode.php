@@ -4,13 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SkillNode extends Model
 {
     /** @use HasFactory<\Database\Factories\SkillNodeFactory> */
     use HasFactory;
-    use SoftDeletes;
 
 
     public function skillTree() 

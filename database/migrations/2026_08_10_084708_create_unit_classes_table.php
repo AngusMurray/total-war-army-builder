@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('key')->unique();
             $table->string('name');
+            $table->timestamps();
         });
     }
 
