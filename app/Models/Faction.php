@@ -34,7 +34,7 @@ class Faction extends Model
             ->wherePivot('permission', 'exclude');
     }
 
-        /**
+    /**
      * The units this faction can actually recruit:
      * race roster + faction-exclusive, minus faction-excluded.
      */

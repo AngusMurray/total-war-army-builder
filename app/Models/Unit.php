@@ -15,11 +15,13 @@ class Unit extends Model
     public function unitClass() 
     {
          return $this->belongsTo(UnitClass::class); 
-        }
+    }
+
     public function unitCategory() 
     { 
         return $this->belongsTo(UnitCategory::class); 
     }
+    
     public function races() 
     {
         return $this->belongsToMany(Race::class, 'race_unit'); 

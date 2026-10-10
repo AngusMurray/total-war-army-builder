@@ -11,4 +11,11 @@ class UnitCategory extends Model
     /** @use HasFactory<\Database\Factories\UnitCategoryFactory> */
     use HasFactory;
     use SoftDeletes;
+
+    protected $fillable = ['key', 'name'];
+
+    public function units() 
+    { 
+        return $this->hasMany(Unit::class); 
+    }
 }

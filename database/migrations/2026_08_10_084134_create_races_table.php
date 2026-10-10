@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('banner_path')->nullable();
             $table->timestamps();
         });
+        
     }
 
     /**
