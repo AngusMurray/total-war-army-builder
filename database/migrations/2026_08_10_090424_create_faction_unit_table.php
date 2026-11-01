@@ -12,11 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('faction_unit', function (Blueprint $table) {
-            $table->id();
             $table->foreignId('faction_id')->constrained()->cascadeOnDelete();
             $table->foreignId('unit_id')->constrained()->cascadeOnDelete();
-            $table->enum('permission', ['include', 'exclude'])->default('include');
-            $table->unique(['faction_id', 'unit_id']);
+            $table->boolean('allowed')->default(true);
+            $table->primary(['faction_id', 'unit_id']);
         });
     }
 

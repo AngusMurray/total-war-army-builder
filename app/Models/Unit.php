@@ -18,15 +18,20 @@ class Unit extends Model
         return $this->belongsToMany(Race::class, 'race_unit'); 
     }
 
+    public function factions()
+    {
+        return $this->belongsToMany(Faction::class, 'faction_unit')
+            ->withPivot('allowed');
+    }
+
     public function skillTree() 
     { 
         return $this->hasOne(SkillTree::class); 
     }
 
-    public function exclusiveFactions()
+    public function getMeleeStrengthAttribute(): int
     {
-        return $this->belongsToMany(Faction::class, 'faction_unit')
-            ->wherePivot('permission', 'include');
+        return $this->melee_damage + $this->melee_ap_damage;
     }
 
     protected function casts(): array
