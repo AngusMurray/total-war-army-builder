@@ -13,9 +13,10 @@ class Unit extends Model
     /** @use HasFactory<\Database\Factories\UnitFactory> */
     use HasFactory;
     
-    public function races() 
+    public function races()
     {
-        return $this->belongsToMany(Race::class, 'race_unit'); 
+        return $this->belongsToMany(Race::class, 'race_unit')
+            ->withPivot('is_general', 'campaign_exclusive');
     }
 
     public function factions()
@@ -32,6 +33,14 @@ class Unit extends Model
     public function getMeleeStrengthAttribute(): int
     {
         return $this->melee_damage + $this->melee_ap_damage;
+    }
+
+    public function getMissileStrengthAttribute(): int
+    {
+        $totalMissileDamage = $this->missile_damage + $this->missile_ap_damage;
+        $reloadDividedBy10 = $this->missile_reload_time / 10;
+
+        return $totalMissileDamage / $reloadDividedBy10; 
     }
 
     protected function casts(): array

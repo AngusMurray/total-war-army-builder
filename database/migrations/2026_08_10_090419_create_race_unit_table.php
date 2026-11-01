@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('race_id')->constrained()->cascadeOnDelete();
             $table->foreignId('unit_id')->constrained()->cascadeOnDelete();
+            $table->boolean('is_general')->default(false);
+            $table->boolean('campaign_exclusive')->default(false);
             $table->unique(['race_id', 'unit_id']);
         });
     }
