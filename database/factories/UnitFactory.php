@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\UnitCaste;
+use App\Enums\UnitCategory as EnumsUnitCategory;
+use App\Enums\UnitClass as EnumsUnitClass;
 use App\Models\Unit;
 use App\Models\UnitCategory;
 use App\Models\UnitClass;
@@ -28,8 +30,8 @@ class UnitFactory extends Factory
             'slug' => Str::slug($name),
             'caste' => fake()->randomElement(UnitCaste::cases()),
             // picks an existing lookup row if the reference seeders have run, otherwise null
-            'unit_class_id' => UnitClass::query()->inRandomOrder('')->value('id'),
-            'unit_category_id' => UnitCategory::query()->inRandomOrder('')->value('id'),
+            'unit_class' => fake()->randomElement(EnumsUnitClass::cases()),
+            'unit_category' => fake()->randomElement(EnumsUnitCategory::cases()),
             'tier' => fake()->numberBetween(1, 5),
             'recruitment_cost' => fake()->numberBetween(300, 2000),
             'upkeep_cost' => fake()->numberBetween(50, 400),

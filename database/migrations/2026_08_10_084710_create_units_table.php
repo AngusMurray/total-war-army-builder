@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('caste')->index();
 
-            $table->foreignId('unit_class_id')->nullable()->constrained();
-            $table->foreignId('unit_category_id')->nullable()->constrained();
+            $table->string('unit_class')->nullable()->index();
+            $table->string('unit_category')->nullable()->index();
 
             $table->unsignedTinyInteger('tier')->default(1);
             $table->unsignedInteger('recruitment_cost')->default(0);

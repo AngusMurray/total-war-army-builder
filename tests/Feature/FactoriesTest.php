@@ -36,8 +36,6 @@ class FactoriesTest extends TestCase
      */
     public function test_lookup_and_skill_factories_create_valid_records(): void
     {
-        $this->assertModelExists(UnitClass::factory()->create());
-        $this->assertModelExists(UnitCategory::factory()->create());
         $this->assertModelExists(SkillCategory::factory()->create());
         $this->assertModelExists(SkillTree::factory()->create());
     }

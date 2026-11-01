@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\UnitCaste;
+use App\Enums\UnitCategory;
+use App\Enums\UnitClass;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,16 +12,6 @@ class Unit extends Model
 {
     /** @use HasFactory<\Database\Factories\UnitFactory> */
     use HasFactory;
-
-    public function unitClass() 
-    {
-         return $this->belongsTo(UnitClass::class); 
-    }
-
-    public function unitCategory() 
-    { 
-        return $this->belongsTo(UnitCategory::class); 
-    }
     
     public function races() 
     {
@@ -41,6 +33,8 @@ class Unit extends Model
         {
             return [
                 'caste' => UnitCaste::class,
+                'unit_class' => UnitClass::class,
+                'unit_category' => UnitCategory::class,
             ];
         }
 }
