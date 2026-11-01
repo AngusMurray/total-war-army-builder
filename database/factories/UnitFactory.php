@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\UnitCaste;
 use App\Models\Unit;
 use App\Models\UnitCategory;
 use App\Models\UnitClass;
@@ -25,7 +26,7 @@ class UnitFactory extends Factory
             'key' => 'test_unit_' . Str::slug($name, '_'),
             'name' => Str::title($name),
             'slug' => Str::slug($name),
-            'unit_type' => 'unit',
+            'caste' => fake()->randomElement(UnitCaste::cases()),
             // picks an existing lookup row if the reference seeders have run, otherwise null
             'unit_class_id' => UnitClass::query()->inRandomOrder('')->value('id'),
             'unit_category_id' => UnitCategory::query()->inRandomOrder('')->value('id'),
@@ -48,7 +49,7 @@ class UnitFactory extends Factory
     public function lord(): static
     {
         return $this->state(fn () => [
-            'unit_type' => 'lord',
+            'caste' => UnitCaste::Lord,
             'recruitment_cost' => 0,
             'num_men' => 1,
             'melee_attack' => fake()->numberBetween(50, 80),
@@ -59,7 +60,7 @@ class UnitFactory extends Factory
     public function hero(): static
     {
         return $this->state(fn () => [
-            'unit_type' => 'hero',
+            'caste' => UnitCaste::Hero,
             'num_men' => 1,
         ]);
     }

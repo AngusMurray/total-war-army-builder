@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UnitCaste;
 use App\Models\Army;
 use App\Models\Faction;
 use App\Models\Race;
@@ -44,13 +45,13 @@ class FactoriesTest extends TestCase
     /**
      * Assert that Lords have 0 recruitment cost have matching unit types. 
      */
-    public function test_lord_state_sets_type_and_zero_cost(): void
-    {
-        $lord = Unit::factory()->lord()->create();
+        public function test_lord_state_sets_caste_and_zero_cost(): void
+        {
+            $lord = Unit::factory()->lord()->create();
 
-        $this->assertSame('lord', $lord->unit_type);
-        $this->assertSame(0, $lord->recruitment_cost);
-    }
+            $this->assertSame(UnitCaste::Lord, $lord->caste);
+            $this->assertSame(0, $lord->recruitment_cost);
+        }
 
     /**
      * Assert that skill nodes create one affect per level

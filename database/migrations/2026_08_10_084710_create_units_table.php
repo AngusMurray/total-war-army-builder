@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('key')->unique();
             $table->string('name');
             $table->string('slug')->unique();
-            $table->enum('unit_type', ['unit', 'hero', 'lord'])->default('unit');
+            $table->string('caste')->index();
 
             $table->foreignId('unit_class_id')->nullable()->constrained();
             $table->foreignId('unit_category_id')->nullable()->constrained();

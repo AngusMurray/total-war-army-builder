@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('effect_key');
             $table->string('description'); 
             $table->decimal('value', 8, 2);
-            $table->enum('scope', ['self', 'army', 'unit_type'])->default('self');
+            $table->string('scope')->default('self');
             $table->timestamps();
         });
     }

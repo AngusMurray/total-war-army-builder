@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UnitCaste;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -35,4 +36,11 @@ class Unit extends Model
         return $this->belongsToMany(Faction::class, 'faction_unit')
             ->wherePivot('permission', 'include');
     }
+
+    protected function casts(): array
+        {
+            return [
+                'caste' => UnitCaste::class,
+            ];
+        }
 }
