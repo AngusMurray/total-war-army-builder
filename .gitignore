@@ -28,3 +28,6 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+#GameData Folder for TSV files
+/storage/app/GameData/V1/
