@@ -29,5 +29,5 @@ Homestead.json
 .phpactor.json
 auth.json
 
-#GameData Folder for TSV files
-/storage/app/GameData/V1/
+# Game data TSV exports (RPFM)
+/storage/app/game-data/

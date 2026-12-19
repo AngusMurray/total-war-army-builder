@@ -2,6 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Support\GameData\Importers\FactionImporter;
+use App\Support\GameData\Importers\FactionUnitImporter;
+use App\Support\GameData\Importers\LegendaryLordImporter;
+use App\Support\GameData\Importers\RaceImporter;
+use App\Support\GameData\Importers\RaceUnitImporter;
 use App\Support\GameData\Importers\UnitImporter;
 use App\Support\GameData\LocLookup;
 use Illuminate\Console\Command;
@@ -20,14 +25,21 @@ class ImportGameData extends Command
             return self::FAILURE;
         }
 
-        $loc = new LocLookup($dir . '/loc.tsv'); // optional for now
+        $loc = new LocLookup($dir . '/loc'); // folder of loc TSVs, optional
 
         foreach ([
+            RaceImporter::class,
+            FactionImporter::class,
             UnitImporter::class,
-            // RaceImporter::class, RaceUnitImporter::class,
-            // FactionImporter::class, FactionUnitImporter::class, later
+            RaceUnitImporter::class,
+            FactionUnitImporter::class,
+            LegendaryLordImporter::class,
         ] as $class) {
-            $this->info(class_basename($class) . ': ' . (new $class($dir, $loc))->import() . ' rows');
+            $importer = new $class($dir, $loc);
+            $count = $importer->import();
+
+            $this->info(class_basename($class) . ": {$count} rows"
+                . ($importer->skipped ? " ({$importer->skipped} skipped)" : ''));
         }
 
         return self::SUCCESS;
